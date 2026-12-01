@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Regulament (rules)
+- Rule text lives in `src/data/regulament.ts`, generated from the owner's Google Sheet (one tab per category); regenerate from the sheet instead of rewording by hand, so the site never drifts from the official rules.
+- Categories are pages at `/regulament/$categorie`; per-category icon and colour come from `src/components/regulament/category-style.ts` via the `--cat` variable, so adding a category is a data entry plus one look entry.
+- The rules pages wrap their content in `RulesShell` because `__root.tsx` has no shared header (home, auth and panel each draw their own chrome); keep it that way so the panel's sidebar layout is not affected.
+
+## Data and sign-in
+- Database and sign-in run on Lovable Cloud with the schema ported from the original VoidCraft project; ranks and permissions are checked in the database (`has_perm`, `rank_weight`, RPCs), never in the browser, so the panel only hides what the database would refuse anyway.
